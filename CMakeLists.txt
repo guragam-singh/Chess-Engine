@@ -11,9 +11,19 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(chesscore STATIC
     src/board.cpp
+    src/fen.cpp
+    src/attacks.cpp
+    src/movegen.cpp
     src/notation.cpp
+    src/perft.cpp
 )
 
 target_include_directories(chesscore PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
+
+add_executable(chess_tests
+    tests/test_main.cpp
+    tests/test_perft.cpp
+)
+target_link_libraries(chess_tests PRIVATE chesscore)
