@@ -1,0 +1,38 @@
+# Build directories and CMake/compiler artifacts
+build/
+build_web/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+Testing/
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.dll
+*.pdb
+
+# Generated Emscripten outputs (keep web/index.html tracked; rebuild via emcmake)
+web/chess_web.html
+web/chess_web.js
+web/chess_web.wasm
+web/chess_web.data
+web/chess_web.worker.js
+
+# User saves, match PGNs, and adaptive rating profiles
+saves/
+
+# Captured verification screenshots
+screenshots/
+web/screenshots/
+/*.png
+
+# Python and IDE/OS clutter
+__pycache__/
+*.py[cod]
+.vscode/
+.vs/
+.DS_Store
+Thumbs.db
