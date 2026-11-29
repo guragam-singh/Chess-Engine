@@ -16,6 +16,10 @@ add_library(chesscore STATIC
     src/movegen.cpp
     src/notation.cpp
     src/perft.cpp
+    src/san.cpp
+    src/game.cpp
+    src/pgn.cpp
+    src/clock.cpp
 )
 
 target_include_directories(chesscore PUBLIC
@@ -25,5 +29,6 @@ target_include_directories(chesscore PUBLIC
 add_executable(chess_tests
     tests/test_main.cpp
     tests/test_perft.cpp
+    tests/test_pgn_san.cpp
 )
 target_link_libraries(chess_tests PRIVATE chesscore)
