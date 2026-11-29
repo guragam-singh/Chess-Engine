@@ -15,7 +15,6 @@ void add_promotions(std::vector<Move>& moves, uint8_t from, uint8_t to, Color si
     moves.push_back(Move{from, to, make_piece(side, PieceType::Knight), flags});
 }
 
-// TODO: verify horizontal pin edge case for en passant captures.
 // Generates all pseudo-legal pawn moves from a given square.
 void generate_pawn_moves(const Board& board, int sq, std::vector<Move>& moves) {
     const Color side = board.sideToMove;
