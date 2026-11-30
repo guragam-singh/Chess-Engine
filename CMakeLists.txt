@@ -48,3 +48,21 @@ add_executable(chess_engine
     src/main.cpp
 )
 target_link_libraries(chess_engine PRIVATE chesscore)
+
+include(FetchContent)
+FetchContent_Declare(
+    raylib
+    GIT_REPOSITORY https://github.com/raysan5/raylib.git
+    GIT_TAG 5.5
+    GIT_SHALLOW TRUE
+)
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(raylib)
+
+find_package(Threads REQUIRED)
+add_executable(chess_gui
+    gui/main_gui.cpp
+    gui/eval_bar.cpp
+    gui/setup_menu.cpp
+)
+target_link_libraries(chess_gui PRIVATE chesscore raylib Threads::Threads)
