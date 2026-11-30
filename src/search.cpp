@@ -1,4 +1,3 @@
-// Initial alpha-beta + quiescence search implementation.
 #include "search.h"
 
 #include <algorithm>
