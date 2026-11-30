@@ -20,6 +20,8 @@ add_library(chesscore STATIC
     src/game.cpp
     src/pgn.cpp
     src/clock.cpp
+    src/eval.cpp
+    src/search.cpp
     src/uci.cpp
 )
 
@@ -31,6 +33,7 @@ add_executable(chess_tests
     tests/test_main.cpp
     tests/test_perft.cpp
     tests/test_pgn_san.cpp
+    tests/test_eval_search.cpp
     tests/test_clock_uci.cpp
 )
 target_link_libraries(chess_tests PRIVATE chesscore)
