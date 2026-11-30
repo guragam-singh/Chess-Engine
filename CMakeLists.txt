@@ -24,6 +24,7 @@ add_library(chesscore STATIC
     src/nn_eval.cpp
     src/search.cpp
     src/opponent.cpp
+    src/teach.cpp
     src/uci.cpp
     src/rating.cpp
 )
@@ -42,3 +43,8 @@ add_executable(chess_tests
     tests/test_rating.cpp
 )
 target_link_libraries(chess_tests PRIVATE chesscore)
+
+add_executable(chess_engine
+    src/main.cpp
+)
+target_link_libraries(chess_engine PRIVATE chesscore)
