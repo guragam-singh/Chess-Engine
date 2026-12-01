@@ -1,4 +1,3 @@
-// Initial desktop GUI layout and worker integration.
 #include "app.h"
 
 #include <algorithm>
