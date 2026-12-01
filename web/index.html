@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>EnboliK Chess</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #000000;
+        color: #cccccc;
+        font-family: sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      #status {
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      /* Canvas must have no border or padding so pointer coordinates stay exact. */
+      canvas.emscripten {
+        display: block;
+        border: 0px none;
+        background-color: #000000;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status">Downloading...</div>
+    <canvas class="emscripten" id="canvas" width="1100" height="720" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+    <script type="text/javascript">
+      var statusElement = document.getElementById('status');
+      var canvasElement = document.getElementById('canvas');
+
+      canvasElement.addEventListener('webglcontextlost', function(e) {
+        alert('WebGL context lost. You will need to reload the page.');
+        e.preventDefault();
+      }, false);
+
+      function setStatus(text) {
+        if (!setStatus.last) setStatus.last = { time: Date.now(), text: '' };
+        if (text === setStatus.last.text) return;
+        var m = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
+        var now = Date.now();
+        if (m && now - setStatus.last.time < 30) return;
+        setStatus.last.time = now;
+        setStatus.last.text = text;
+        if (m) {
+          text = m[1];
+        }
+        statusElement.innerHTML = text;
+        if (!text) {
+          statusElement.style.display = 'none';
+        }
+      }
+
+      var Module = {
+        print: function() {
+          var args = Array.prototype.slice.call(arguments);
+          console.log.apply(console, args);
+        },
+        canvas: canvasElement,
+        setStatus: setStatus,
+        totalDependencies: 0,
+        monitorRunDependencies: function(left) {
+          this.totalDependencies = Math.max(this.totalDependencies, left);
+          setStatus(left ? 'Preparing... (' + (this.totalDependencies - left) + '/' + this.totalDependencies + ')' : '');
+        }
+      };
+
+      setStatus('Downloading...');
+      window.onerror = window.onunhandledrejection = function() {
+        setStatus('Exception thrown, see JavaScript console');
+        setStatus = function(text) {
+          if (text) console.error('[post-exception status] ' + text);
+        };
+      };
+    </script>
+    <script async type="text/javascript" src="chess_web.js"></script>
+  </body>
+</html>
